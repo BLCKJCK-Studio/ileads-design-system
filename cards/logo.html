@@ -1,0 +1,23 @@
+<!-- @dsCard group="Brand" viewport="700x320" name="Logo iLeads" subtitle="Wordmark · sobre claro y sobre cobalto" -->
+<!DOCTYPE html><html><head><meta charset="UTF-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;font-family:var(--font-sans);background:var(--page);padding:0}
+.r{display:flex;height:160px}
+.cell{flex:1;display:grid;place-items:center}
+.light{background:var(--surface);border-bottom:1px solid var(--line)}
+.blue{background:var(--cobalt)}
+.cream{background:var(--cream)}
+.ink{background:var(--ink)}
+.cell .lb{position:absolute;top:12px;left:14px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.light .lb,.cream .lb{color:var(--text-faint)}.blue .lb,.ink .lb{color:rgba(255,255,255,.5)}
+.cell{position:relative}
+img{height:42px;width:auto}</style></head>
+<body>
+<div class="r">
+  <div class="cell light"><span class="lb">Sobre claro</span><img src="../assets/logo-ileads-color.svg" alt="iLeads"></div>
+  <div class="cell cream"><span class="lb">Sobre crema</span><img src="../assets/logo-ileads-color.svg" alt="iLeads"></div>
+</div>
+<div class="r">
+  <div class="cell blue"><span class="lb">Sobre cobalto</span><img src="../assets/logo-ileads-blanco.svg" alt="iLeads"></div>
+  <div class="cell ink"><span class="lb">Sobre tinta</span><img src="../assets/logo-ileads-blanco.svg" alt="iLeads"></div>
+</div>
+</body></html>

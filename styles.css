@@ -1,0 +1,6 @@
+/* ===== iLeads Design System — entry point ===== */
+/* Enlaza este archivo para obtener todos los tokens y utilidades. */
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/motion.css";

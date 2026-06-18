@@ -1,0 +1,35 @@
+<!-- @dsCard group="Components" viewport="700x300" name="Core (Button · Badge · ScoreBadge · PlanCard · Switch)" subtitle="Primitivos reutilizables de iLeads" -->
+<!DOCTYPE html><html><head><meta charset="UTF-8"><link rel="stylesheet" href="../../styles.css">
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;font-family:var(--font-sans);background:var(--page);padding:22px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}</style></head>
+<body><div id="r"></div>
+<script type="text/babel">
+// NOTA: el namespace real lo da check_design_system tras compilar. Fallback defensivo:
+const NS = window.ILeadsDesign || window.ILeads || window.DS || {};
+const { Button, Badge, ScoreBadge, PlanCard, Switch } = NS;
+function Demo(){
+  const [on,setOn]=React.useState(true);
+  return (<div>
+    <div className="row">
+      {Button && <><Button variant="primary">Comienza gratis</Button>
+      <Button variant="cobalt">Pide tu tarjeta</Button>
+      <Button variant="ghost">Ver planes</Button>
+      <Button variant="soft" size="sm">Secundario</Button></>}
+    </div>
+    <div className="row">
+      {Badge && <><Badge tone="coral">Re-tap</Badge><Badge tone="green">Convertido</Badge><Badge tone="cobalt">Nuevo</Badge><Badge tone="gold">Pro</Badge></>}
+      {ScoreBadge && <><ScoreBadge score={74}/><ScoreBadge score={63}/><ScoreBadge score={48}/></>}
+      {Switch && <Switch checked={on} onChange={setOn}/>}
+    </div>
+    <div className="row" style={{alignItems:'stretch'}}>
+      {PlanCard && <div style={{width:260}}><PlanCard name="Pro" price="$99" unit="/año" accent="var(--pro)" featured badge="Más popular" features={["Todo en Lite","Leads ilimitados","Zapier · Make · Sheets"]}/></div>}
+    </div>
+  </div>);
+}
+ReactDOM.createRoot(document.getElementById('r')).render(<Demo/>);
+</script>
+</body></html>

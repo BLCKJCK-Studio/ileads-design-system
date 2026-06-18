@@ -1,0 +1,570 @@
+<!-- @dsCard group="App" viewport="1280x760" name="iLeads App" subtitle="Inicio · Leads · Editor · Agenda · Precios" -->
+<!-- @startingPoint section="App" subtitle="App completa de iLeads (CRM + editor de perfil)" viewport="1280x760" -->
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iLeads · App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="screens.css" />
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#1F51E5">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1F51E5"/>
+    <rect x="470" y="250" width="260" height="300" rx="34" fill="#FFFFFF"/>
+    <rect x="500" y="288" width="120" height="16" rx="8" fill="#1F51E5"/>
+    <rect x="500" y="320" width="200" height="12" rx="6" fill="#DCE2F6"/>
+    <rect x="500" y="346" width="160" height="12" rx="6" fill="#DCE2F6"/>
+    <rect x="500" y="392" width="200" height="44" rx="22" fill="#F4574E"/>
+    <circle cx="690" cy="230" r="34" fill="#F4574E"/>
+    <path d="M676 230h28M690 216v28" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+</template>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M5 19.5c0-3.4 3.1-5.6 7-5.6s7 2.2 7 5.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 19V10M10 19V5M15 19v-6M20 19V8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14h6L9.5 21.5 18 10h-6l1-7.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 01-5 5v0a5 5 0 01-5-5V8zM12 16v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 19c0-3 2.5-4.8 5.5-4.8s5.5 1.8 5.5 4.8M16 5.8a3 3 0 010 5.4M17.8 14.6c1.7.7 2.7 2.3 2.7 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 20.5 8 12 12.5 3.5 8 12 3.5zM4.5 12.5 12 16.5l7.5-4M4.5 16.5 12 20.5l7.5-4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 2.8v2.4M12 18.8v2.4M21.2 12h-2.4M5.2 12H2.8M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7M18.5 18.5l-1.7-1.7M7.2 7.2 5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4H7a2 2 0 00-2 2v12a2 2 0 002 2h7M17 8l4 4-4 4M21 12H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="6" r="1.4" fill="currentColor"/><circle cx="9" cy="12" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/><circle cx="9" cy="18" r="1.4" fill="currentColor"/><circle cx="15" cy="18" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v8a2.5 2.5 0 01-2.5 2.5H9l-5 4V6.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 10a6 6 0 10-12 0c0 5-2 6-2 6h16s-2-1-2-6M10.3 20a2 2 0 003.4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6M20 3.5V8h-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="4.8" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 7 4 11l4 4M4 11h10a6 6 0 016 6v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 7 4 4-4 4M20 11H10a6 6 0 00-6 6v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M11 17.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8 8 0 1110.5 4 6.5 6.5 0 0020 13.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 16c5-3 7-7.5 7-12-4.5 0-9 2-12 7M12 16l-4-4M12 16l1 5 3-3-.5-3.5M8 12l-5 1 3-3 3.5.5M6.5 17.5c-1 1-1.5 3-1.5 3s2-.5 3-1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L12 16.1l-5.1 2.8 1.1-5.6-4.2-3.9 5.7-.7L12 3.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ════════ SIDEBAR ════════ -->
+  <aside class="sidebar">
+    <div class="sb-brand"><span class="sb-mark">iL</span><span>iLeads</span></div>
+    <button class="sb-item active" data-nav="inicio"><svg><use href="#i-grid"/></svg><span class="sb-label">Inicio</span></button>
+    <button class="sb-item" data-nav="leads"><svg><use href="#i-user"/></svg><span class="sb-label">Leads</span></button>
+    <button class="sb-item" data-nav="perfil"><svg><use href="#i-card"/></svg><span class="sb-label">Mi Perfil</span></button>
+    <button class="sb-item" data-nav="agenda"><svg><use href="#i-cal"/></svg><span class="sb-label">Agenda</span></button>
+    <button class="sb-item" data-nav="analitica"><svg><use href="#i-bars"/></svg><span class="sb-label">Analítica</span></button>
+    <div class="sb-group">Equipo</div>
+    <button class="sb-item" data-nav="automatizaciones"><svg><use href="#i-bolt"/></svg><span class="sb-label">Automatizaciones</span></button>
+    <button class="sb-item" data-nav="integraciones"><svg><use href="#i-plug"/></svg><span class="sb-label">Integraciones</span></button>
+    <button class="sb-item" data-nav="equipo"><svg><use href="#i-users"/></svg><span class="sb-label">Equipo</span></button>
+    <button class="sb-item" data-nav="plantillas"><svg><use href="#i-layers"/></svg><span class="sb-label">Plantillas</span></button>
+    <button class="sb-item" data-nav="configuracion"><svg><use href="#i-gear"/></svg><span class="sb-label">Configuración</span></button>
+    <div class="sb-spacer"></div>
+    <div class="sb-theme"><span>Tema</span><button class="ed-iconbtn" id="theme-toggle" aria-label="Cambiar tema"><svg><use href="#i-moon"/></svg></button></div>
+    <div class="sb-user">
+      <span class="avatar">JT</span>
+      <span><span class="u-name">Jorge Torres M</span><br/><span class="u-role">user</span></span>
+      <button class="u-out" aria-label="Salir"><svg><use href="#i-out"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- ════════ MAIN ════════ -->
+  <main class="main">
+
+    <!-- ───── INICIO ───── -->
+    <section class="screen active" id="screen-inicio" data-screen-label="Inicio">
+      <div class="page">
+        <div class="home-hero">
+          <div>
+            <h1>Hola, Jorge</h1>
+            <p>Tu identidad digital está lista para trabajar.</p>
+          </div>
+          <button class="btn btn-primary">Ver perfil ↗</button>
+        </div>
+        <div class="home-grid">
+          <div class="card home-share">
+            <div class="hairline"></div>
+            <div class="body">
+              <h3>Comparte tu perfil y empieza a capturar</h3>
+              <p>Acerca tu tarjeta a un teléfono o comparte tu link. Cada visita puede convertirse en un lead en tu CRM.</p>
+              <div class="home-link"><span class="url">ileads.pro/jorge-torres</span><button class="btn btn-soft btn-sm">Copiar</button></div>
+            </div>
+          </div>
+          <div class="card home-completeness">
+            <div class="row"><h3>Completitud del perfil</h3><span class="pct">100%</span></div>
+            <div class="meter"><i data-w="100%"></i></div>
+            <span style="color:var(--text-muted);font-size:0.85rem;font-weight:500;">Tu perfil está completo. Primera impresión: impecable.</span>
+          </div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick" data-nav="leads"><span class="tile tile-blue"><svg><use href="#i-user"/></svg></span><span><span class="q-t">Leads</span><br/><span class="q-s">0 capturados esta semana</span></span></button>
+          <button class="quick" data-nav="agenda"><span class="tile tile-coral"><svg><use href="#i-cal"/></svg></span><span><span class="q-t">Agenda</span><br/><span class="q-s">Configura tu disponibilidad</span></span></button>
+          <button class="quick" data-nav="analitica"><span class="tile tile-green"><svg><use href="#i-bars"/></svg></span><span><span class="q-t">Analítica</span><br/><span class="q-s">Mide el ROI de tu networking</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── LEADS ───── -->
+    <section class="screen" id="screen-leads" data-screen-label="Leads">
+      <div class="page">
+        <div class="tabs" style="margin-bottom:1.4rem;">
+          <button class="tab active" data-leadtab="lista">Lista</button>
+          <button class="tab" data-leadtab="heatmap">Heatmap</button>
+        </div>
+        <div class="page-head" style="margin-bottom:0.4rem;">
+          <h1>Leads</h1>
+          <p class="leads-count">0 total · 0 filtrados</p>
+        </div>
+        <div id="leads-lista">
+          <div class="leads-toolbar">
+            <input class="input" type="text" placeholder="Buscar..." />
+            <button class="btn btn-ghost btn-sm">Score</button>
+            <button class="btn btn-ghost btn-sm">Filtros ▾</button>
+            <button class="btn btn-ghost btn-sm">Exportar ▾</button>
+          </div>
+          <div class="leads-filters">
+            <button class="chip on">Todos</button>
+            <button class="chip">Nuevo <span class="n">0</span></button>
+            <button class="chip">Contactado <span class="n">0</span></button>
+            <button class="chip">Calificado <span class="n">0</span></button>
+            <button class="chip">Convertido <span class="n">0</span></button>
+            <button class="chip">Archivado <span class="n">0</span></button>
+          </div>
+          <div class="card">
+            <div class="empty">
+              <span class="e-art"><svg width="56" height="56" viewBox="0 0 24 24"><use href="#i-target"/></svg></span>
+              <span class="e-title">Aún no tienes leads</span>
+              <span class="e-sub">Comparte tu perfil y empieza a capturar. Cada contacto entra con lugar, hora y puntaje.</span>
+              <button class="btn btn-primary" data-nav="perfil">Ver mi perfil</button>
+            </div>
+          </div>
+        </div>
+        <div id="leads-heatmap" hidden>
+          <div class="hm-wrap" style="margin-top:1.2rem;">
+            <div class="hm-streets">
+              <span class="h" style="top:24%;"></span><span class="h" style="top:52%;"></span><span class="h" style="top:76%;"></span>
+              <span class="v" style="left:22%;"></span><span class="v" style="left:48%;"></span><span class="v" style="left:74%;"></span>
+            </div>
+            <span class="hm-spot hm-hot" style="left:30%;top:38%;width:13rem;height:13rem;"></span>
+            <span class="hm-spot hm-warm" style="left:62%;top:62%;width:10rem;height:10rem;"></span>
+            <span class="hm-spot hm-cool" style="left:78%;top:26%;width:8rem;height:8rem;"></span>
+            <div class="hm-legend">
+              <span class="t">Densidad de leads</span>
+              <span class="r"><span class="d" style="background:#F4574E;"></span>Zona caliente</span>
+              <span class="r"><span class="d" style="background:#F7C948;"></span>Actividad media</span>
+              <span class="r"><span class="d" style="background:#1F51E5;"></span>Por explorar</span>
+            </div>
+          </div>
+          <p style="color:var(--text-muted);font-weight:500;font-size:0.88rem;margin-top:0.9rem;">El mapa de calor se llena a medida que capturas leads con ubicación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── MI PERFIL (EDITOR) ───── -->
+    <section class="screen" id="screen-perfil" data-screen-label="Mi Perfil · Editor">
+      <div class="ed-topbar">
+        <span class="t">Editor</span>
+        <span class="saved"><svg width="14" height="14"><use href="#i-check"/></svg>Guardado</span>
+        <span class="spacer"></span>
+        <button class="ed-iconbtn" aria-label="Deshacer"><svg><use href="#i-undo"/></svg></button>
+        <button class="ed-iconbtn" aria-label="Rehacer"><svg><use href="#i-redo"/></svg></button>
+        <button class="btn btn-ghost btn-sm"><svg width="14" height="14"><use href="#i-phone"/></svg>Móvil</button>
+        <button class="btn btn-soft btn-sm">Guardar</button>
+        <button class="btn btn-primary btn-sm">Ver perfil ↗</button>
+      </div>
+      <div class="ed-grid">
+        <div class="ed-blocks">
+          <div class="ed-hunter">
+            <span class="tile tile-coral" style="width:2.3rem;height:2.3rem;border-radius:11px;"><svg style="width:1.1rem;height:1.1rem;"><use href="#i-target"/></svg></span>
+            <span style="flex:1;"><span class="h-t">Hunter Mode</span><br/><span class="h-s">Activo — intercambia datos</span></span>
+            <button class="sw" role="switch" aria-checked="true" aria-label="Hunter Mode"></button>
+          </div>
+          <div class="ed-complete"><span>Completitud del perfil</span><b>100%</b></div>
+          <div class="ed-bsearch"><svg><use href="#i-search"/></svg><input id="block-search" type="text" placeholder="Buscar bloque..." aria-label="Buscar bloque" /></div>
+
+          <!-- 1 · ESENCIALES -->
+          <div class="ed-gsection">
+            <div class="ed-group toggle" data-group="esenciales"><span class="gdot" style="background:#1F51E5;"></span><span class="gl">Esenciales</span><span class="gc">4</span><span class="chev"><svg><use href="#i-chev"/></svg></span></div>
+            <button class="ed-block" data-name="hero nombre cargo avatar"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Hero</span><br/><span class="b-s">Nombre, cargo y avatar</span></span></button>
+            <button class="ed-block" data-name="bio texto presentacion"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Bio</span><br/><span class="b-s">Texto de presentación</span></span></button>
+            <button class="ed-block" data-name="botones links cta enlaces"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Botones</span><br/><span class="b-s">Uno o varios links con estilo</span></span></button>
+            <button class="ed-block" data-name="redes sociales iconos"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Redes sociales</span><br/><span class="b-s">Iconos de redes</span></span></button>
+          </div>
+
+          <!-- 2 · CAPTAR (núcleo) -->
+          <div class="ed-gsection core">
+            <div class="ed-group"><span class="gdot" style="background:#F4574E;"></span><span class="gl">Captar</span><span class="gtag">Núcleo iLeads</span><span class="gc">3</span></div>
+            <button class="ed-block" data-name="formulario captura leads datos"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Formulario</span><span class="ed-info" data-note="Captura rápida y directa. Úsalo cuando el visitante ya sabe lo que quiere y solo necesita dejarte sus datos.">i</span><br/><span class="b-s">Captura de leads</span></span></button>
+            <button class="ed-block" data-name="chat guiado conversacional preguntas"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Chat guiado</span><span class="ed-info" data-note="Cuando quieres datos con mínima fricción. El visitante responde una a una — ideal para leads de alta intención que no quieren formularios.">i</span><br/><span class="b-s">Captura conversacional paso a paso</span></span></button>
+            <button class="ed-block" data-name="agenda reserva citas reunion"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Agenda</span><span class="ed-info" data-note="Cuando tu objetivo es una reunión. El visitante compromete su tiempo, lo que indica intención alta.">i</span><br/><span class="b-s">Reserva de citas</span></span></button>
+          </div>
+
+          <!-- 3 · MOSTRAR -->
+          <div class="ed-gsection">
+            <div class="ed-group toggle" data-group="mostrar"><span class="gdot" style="background:#1F8A5B;"></span><span class="gl">Mostrar</span><span class="gc">4</span><span class="chev"><svg><use href="#i-chev"/></svg></span></div>
+            <button class="ed-block" data-name="servicios lista precios oferta"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Servicios</span><br/><span class="b-s">Lista de servicios con precios</span></span></button>
+            <button class="ed-block" data-name="portafolio proyectos imagen link"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Portafolio</span><br/><span class="b-s">Proyectos con imagen y link</span></span></button>
+            <button class="ed-block" data-name="galeria imagenes portafolio fotos"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Galería</span><br/><span class="b-s">Imágenes de portafolio</span></span></button>
+            <button class="ed-block" data-name="video youtube vimeo"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Video</span><br/><span class="b-s">YouTube o Vimeo</span></span></button>
+          </div>
+
+          <!-- 4 · CONVENCER -->
+          <div class="ed-gsection">
+            <div class="ed-group toggle" data-group="convencer"><span class="gdot" style="background:#C99A12;"></span><span class="gl">Convencer</span><span class="gc">3</span><span class="chev"><svg><use href="#i-chev"/></svg></span></div>
+            <button class="ed-block" data-name="testimonios opiniones clientes reseñas"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Testimonios</span><br/><span class="b-s">Opiniones de clientes</span></span></button>
+            <button class="ed-block" data-name="estadisticas numeros metricas datos"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Estadísticas</span><br/><span class="b-s">Números clave de tu negocio</span></span></button>
+            <button class="ed-block" data-name="speakers equipo ponentes miembros"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Speakers / Equipo</span><br/><span class="b-s">Ponentes o miembros del equipo</span></span></button>
+          </div>
+
+          <!-- 5 · CONTEXTO -->
+          <div class="ed-gsection">
+            <div class="ed-group toggle" data-group="contexto"><span class="gdot" style="background:#7A4FE0;"></span><span class="gl">Contexto</span><span class="gc">2</span><span class="chev"><svg><use href="#i-chev"/></svg></span></div>
+            <button class="ed-block" data-name="mapa ubicacion oficina direccion"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Mapa</span><br/><span class="b-s">Ubicación de oficina</span></span></button>
+            <button class="ed-block" data-name="cuenta regresiva contador evento fecha"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Cuenta regresiva</span><br/><span class="b-s">Contador hacia fecha de evento</span></span></button>
+          </div>
+
+          <!-- 6 · ESTRUCTURA -->
+          <div class="ed-gsection">
+            <div class="ed-group toggle" data-group="estructura"><span class="gdot" style="background:rgba(21,21,30,0.28);"></span><span class="gl">Estructura</span><span class="gc">3</span><span class="chev"><svg><use href="#i-chev"/></svg></span></div>
+            <button class="ed-block" data-name="texto parrafo libre"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Texto</span><br/><span class="b-s">Párrafo libre</span></span></button>
+            <button class="ed-block" data-name="espaciador espacio vertical"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Espaciador</span><br/><span class="b-s">Espacio vertical</span></span></button>
+            <button class="ed-block" data-name="divisor linea separadora"><span class="grip"><svg><use href="#i-grip"/></svg></span><span><span class="b-t">Divisor</span><br/><span class="b-s">Línea separadora</span></span></button>
+          </div>
+
+          <div class="ed-search-empty" id="block-search-empty" hidden>Sin bloques que coincidan.</div>
+        </div>
+
+        <div class="ed-canvas">
+          <div class="pf-page">
+            <div class="pf-block pf-hero">
+              <span class="pf-tag">Hero</span>
+              <div class="pf-cover"><image-slot id="app-cover" shape="rect" placeholder="Portada"></image-slot></div>
+              <div class="inner">
+                <div class="pf-ava"><image-slot id="app-avatar" shape="rect" placeholder="Foto"></image-slot></div>
+                <div class="nm">Mariana Olivares</div>
+                <div class="rl">Nutrióloga &amp; Coach de Bienestar</div>
+                <div class="org">Raíz Estudio</div>
+              </div>
+            </div>
+            <div class="pf-block pf-bio">
+              <span class="pf-tag">Bio</span>
+              Te acompaño a construir hábitos que nutren cuerpo y mente, sin dietas extremas ni culpa. Un enfoque natural, a tu ritmo, con la naturaleza como guía.
+            </div>
+            <div class="pf-block pf-btns">
+              <span class="pf-tag">Botones</span>
+              <button class="btn btn-primary" style="width:100%;">Contactar</button>
+              <button class="btn btn-ghost" style="width:100%;">Ver más</button>
+            </div>
+            <div class="pf-block pf-gal">
+              <span class="pf-tag">Galería</span>
+              <div class="ph"><image-slot id="app-g1" shape="rect" placeholder="Imagen 1"></image-slot></div>
+              <div class="ph"><image-slot id="app-g2" shape="rect" placeholder="Imagen 2"></image-slot></div>
+              <div class="ph"><image-slot id="app-g3" shape="rect" placeholder="Imagen 3"></image-slot></div>
+              <div class="ph"><image-slot id="app-g4" shape="rect" placeholder="Imagen 4"></image-slot></div>
+            </div>
+            <div class="pf-block pf-agenda">
+              <span class="pf-tag">Agenda</span>
+              <span class="tile tile-blue"><svg><use href="#i-cal"/></svg></span>
+              <span style="flex:1;"><span class="a-t">Agenda tu primera consulta</span><br/><span class="a-s">Reserva directo, sin mensajes de ida y vuelta</span></span>
+              <button class="btn btn-primary btn-sm">Reservar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ed-theme">
+          <div class="s-label">Tema global</div>
+          <div class="th-row"><span class="l">Acento</span><span class="th-sw"><span class="th-dot sel" style="background:#1F51E5;"></span><span class="th-dot" style="background:#F4574E;"></span><span class="th-dot" style="background:#1F8A5B;"></span><span class="th-hex">#1F51E5</span></span></div>
+          <div class="th-row"><span class="l">Texto</span><span class="th-sw"><span class="th-dot sel" style="background:#15151E;"></span><span class="th-hex">#15151E</span></span></div>
+          <div class="th-row"><span class="l">Borde</span><span class="th-sw"><span class="th-dot sel" style="background:#E6E2D8;"></span><span class="th-hex">#E6E2D8</span></span></div>
+          <div class="s-label">Tipografía</div>
+          <div class="th-row"><span class="l">Fuente display</span><select class="select" style="font-size:0.82rem;"><option>Kumbh Sans</option><option>Playfair Display</option></select></div>
+          <div class="th-row"><span class="l">Fuente body</span><select class="select" style="font-size:0.82rem;"><option>Kumbh Sans</option><option>Inter</option></select></div>
+          <div class="s-label">Formas</div>
+          <div class="th-row"><span class="l">Radio de botones</span><select class="select" style="font-size:0.82rem;"><option>Píldora</option><option>Redondeado</option><option>Recto</option></select></div>
+          <div class="th-row"><span class="l">Radio de tarjeta</span><select class="select" style="font-size:0.82rem;"><option>Máximo</option><option>Medio</option><option>Mínimo</option></select></div>
+          <div class="th-row"><span class="l">Espaciado</span><select class="select" style="font-size:0.82rem;"><option>Amplio</option><option>Compacto</option></select></div>
+          <div class="s-label">Captura</div>
+          <div class="th-row"><span class="l">Hunter Mode<br/><span style="font-size:0.72rem;">Pide los datos del visitante antes de entregar tu vCard</span></span><button class="sw" role="switch" aria-checked="true" aria-label="Hunter Mode"></button></div>
+          <div class="s-label">Motion</div>
+          <div class="th-row"><span class="l">Nivel de animación</span><select class="select" style="font-size:0.82rem;"><option>Sutil</option><option>Ninguno</option><option>Expresivo</option></select></div>
+          <div class="s-label">Sonido</div>
+          <div class="th-row"><span class="l">Feedback sonoro</span><button class="sw" role="switch" aria-checked="false" aria-label="Feedback sonoro"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── AGENDA ───── -->
+    <section class="screen" id="screen-agenda" data-screen-label="Agenda">
+      <div class="page">
+        <div class="page-head">
+          <h1>Disponibilidad</h1>
+          <p>Define los horarios en que clientes pueden agendar citas desde tu perfil público.</p>
+        </div>
+        <div class="ag-tz">Zona horaria <select class="select"><option>America/Mexico_City</option><option>America/Bogota</option><option>America/Santiago</option></select></div>
+        <div class="card ag-days">
+          <div class="ag-day off"><button class="sw" role="switch" aria-checked="false" aria-label="Domingo"></button><span class="d">Dom</span><span class="na">No disponible</span></div>
+          <div class="ag-day"><button class="sw" role="switch" aria-checked="true" aria-label="Lunes"></button><span class="d">Lun</span><span class="ag-time">09:00 a.m.<svg><use href="#i-clock"/></svg></span><span style="color:var(--text-faint);">—</span><span class="ag-time">06:00 p.m.<svg><use href="#i-clock"/></svg></span><span class="slot">· 30 min/slot</span></div>
+          <div class="ag-day"><button class="sw" role="switch" aria-checked="true" aria-label="Martes"></button><span class="d">Mar</span><span class="ag-time">09:00 a.m.<svg><use href="#i-clock"/></svg></span><span style="color:var(--text-faint);">—</span><span class="ag-time">06:00 p.m.<svg><use href="#i-clock"/></svg></span><span class="slot">· 30 min/slot</span></div>
+          <div class="ag-day"><button class="sw" role="switch" aria-checked="true" aria-label="Miércoles"></button><span class="d">Mié</span><span class="ag-time">09:00 a.m.<svg><use href="#i-clock"/></svg></span><span style="color:var(--text-faint);">—</span><span class="ag-time">06:00 p.m.<svg><use href="#i-clock"/></svg></span><span class="slot">· 30 min/slot</span></div>
+          <div class="ag-day"><button class="sw" role="switch" aria-checked="true" aria-label="Jueves"></button><span class="d">Jue</span><span class="ag-time">09:00 a.m.<svg><use href="#i-clock"/></svg></span><span style="color:var(--text-faint);">—</span><span class="ag-time">06:00 p.m.<svg><use href="#i-clock"/></svg></span><span class="slot">· 30 min/slot</span></div>
+          <div class="ag-day"><button class="sw" role="switch" aria-checked="true" aria-label="Viernes"></button><span class="d">Vie</span><span class="ag-time">09:00 a.m.<svg><use href="#i-clock"/></svg></span><span style="color:var(--text-faint);">—</span><span class="ag-time">06:00 p.m.<svg><use href="#i-clock"/></svg></span><span class="slot">· 30 min/slot</span></div>
+          <div class="ag-day off"><button class="sw" role="switch" aria-checked="false" aria-label="Sábado"></button><span class="d">Sáb</span><span class="na">No disponible</span></div>
+        </div>
+        <div style="margin-top:1.3rem;"><button class="btn btn-primary">Guardar disponibilidad</button></div>
+        <div class="card card-pad ag-info">
+          <h4>¿Cómo funciona?</h4>
+          <ol>
+            <li>Activa los días y horarios en que estás disponible.</li>
+            <li>Agrega el bloque <b>Agenda una cita</b> a tu perfil desde el editor.</li>
+            <li>Los visitantes ven tus slots libres y reservan directamente.</li>
+            <li>Recibes una notificación y la cita aparece en tu calendario.</li>
+          </ol>
+        </div>
+        <div class="card card-pad ag-info">
+          <h4><svg width="15" height="15" style="vertical-align:-2px;"><use href="#i-cal"/></svg> Google Calendar — bloqueo automático</h4>
+          <p>Si conectas tu cuenta de Google Calendar en <a href="#" data-nav="integraciones">Integraciones</a>, los horarios ya ocupados en tu calendario se excluyen automáticamente — incluso si no los creaste en iLeads.</p>
+          <p><b>Sin la integración:</b> solo se bloquean las citas reservadas desde tu perfil público. Si tienes reuniones en Google Calendar, los visitantes podrían ver esos horarios como disponibles.</p>
+          <p><b>Con la integración:</b> iLeads consulta tu Google Calendar en tiempo real al mostrar los slots. Si Google no responde en 2 segundos, los horarios de iLeads se muestran igualmente — sin interrumpir la experiencia del visitante.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── ANALÍTICA ───── -->
+    <section class="screen" id="screen-analitica" data-screen-label="Analítica">
+      <div class="page">
+        <div class="page-head">
+          <h1>Analítica</h1>
+          <p>Rendimiento de tu perfil y pipeline de ventas.</p>
+        </div>
+        <div class="an-banner">
+          <span class="tile tile-blue" style="background:var(--surface);"><svg><use href="#i-rocket"/></svg></span>
+          <div>
+            <div class="b-t">Aún sin datos que mostrar</div>
+            <div class="b-s">Los datos aparecen aquí a medida que compartes tu perfil NFC y capturas leads. Empieza tocando tu tarjeta con un teléfono o compartiendo el link de tu perfil.</div>
+          </div>
+        </div>
+        <div class="an-stats">
+          <div class="card an-stat"><div class="l">Vistas perfil</div><div class="v">0</div><div class="s">total acumulado</div></div>
+          <div class="card an-stat"><div class="l">Leads (30 días)</div><div class="v">0</div><div class="s">0 total</div></div>
+          <div class="card an-stat"><div class="l">Score promedio</div><div class="v">0</div><div class="s">sobre 100 pts</div></div>
+          <div class="card an-stat"><div class="l">Conversión</div><div class="v coral">0%</div><div class="s">leads convertidos</div></div>
+        </div>
+        <div class="an-charts">
+          <div class="card an-placeholder">Sin datos aún</div>
+          <div class="card an-placeholder">Sin datos aún</div>
+        </div>
+        <div class="card an-funnel">
+          <h4>Embudo de leads</h4>
+          <div class="an-placeholder" style="min-height:7rem;">Sin leads aún</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── AUTOMATIZACIONES ───── -->
+    <section class="screen" id="screen-automatizaciones" data-screen-label="Automatizaciones">
+      <div class="page">
+        <div class="page-head">
+          <h1>Automatizaciones</h1>
+          <p>Dispara acciones automáticas cuando ocurren eventos en tu pipeline de ventas.</p>
+        </div>
+        <div class="card au-hero">
+          <div class="hairline"></div>
+          <div class="body">
+            <span class="tile tile-blue"><svg><use href="#i-bolt"/></svg></span>
+            <h3>Tu equipo de ventas que nunca duerme</h3>
+            <p>Con automatizaciones, cada lead capturado y cada cita agendada dispara acciones inmediatas — sin que tengas que hacer nada.</p>
+          </div>
+        </div>
+        <div class="au-label">Ejemplos de lo que podrías configurar</div>
+        <div class="card au-recipe">
+          <div class="au-flow"><span class="au-pill trigger"><svg><use href="#i-user"/></svg>Lead capturado</span><span class="arrow">→</span><span class="au-pill action"><svg><use href="#i-msg"/></svg>WhatsApp de bienvenida en segundos</span></div>
+          <div class="why">El lead recibe una respuesta antes que la competencia sepa que existe.</div>
+        </div>
+        <div class="card au-recipe">
+          <div class="au-flow"><span class="au-pill trigger"><svg><use href="#i-cal"/></svg>Cita agendada</span><span class="arrow">→</span><span class="au-pill action"><svg><use href="#i-bell"/></svg>Notificación instantánea a tu equipo</span></div>
+          <div class="why">Nadie en tu equipo llega sin contexto a una reunión.</div>
+        </div>
+        <div class="card au-recipe">
+          <div class="au-flow"><span class="au-pill trigger"><svg><use href="#i-star"/></svg>Lead con score alto</span><span class="arrow">→</span><span class="au-pill action"><svg><use href="#i-mail"/></svg>Email de seguimiento personalizado</span></div>
+          <div class="why">Los prospectos calientes reciben atención prioritaria de forma automática.</div>
+        </div>
+        <div class="card au-recipe">
+          <div class="au-flow"><span class="au-pill trigger"><svg><use href="#i-user"/></svg>Lead capturado</span><span class="arrow">→</span><span class="au-pill action"><svg><use href="#i-refresh"/></svg>Estado cambia a "Contactado" automáticamente</span></div>
+          <div class="why">Tu CRM se mantiene limpio y actualizado sin trabajo manual.</div>
+        </div>
+        <div class="au-cta">
+          <div><div class="t">¿Listo para automatizar tu proceso?</div><div class="s">Las automatizaciones están disponibles para equipos. Habla con nosotros y te activamos el plan que le conviene a tu organización.</div></div>
+          <button class="btn btn-primary">Hablar con ventas →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── INTEGRACIONES ───── -->
+    <section class="screen" id="screen-integraciones" data-screen-label="Integraciones">
+      <div class="page">
+        <div class="page-head">
+          <h1>Integraciones</h1>
+          <p>Conecta tus herramientas favoritas y automatiza tu flujo de trabajo.</p>
+        </div>
+        <div class="au-label">Aplicaciones y canales</div>
+        <div class="in-grid">
+          <div class="card in-card card-hover"><span class="tile tile-green"><svg><use href="#i-msg"/></svg></span><div style="flex:1;"><div class="c-t">WhatsApp Business</div><div class="c-s">Envía mensajes con plantillas aprobadas a leads que dejaron su número.</div><button class="btn btn-primary btn-sm">Conectar</button></div></div>
+          <div class="card in-card card-hover"><span class="tile tile-coral"><svg><use href="#i-bell"/></svg></span><div style="flex:1;"><div class="c-t">Slack</div><div class="c-s">Notifica hot leads al canal de ventas con un Incoming Webhook.</div><button class="btn btn-primary btn-sm">Conectar</button></div></div>
+          <div class="card in-card card-hover"><span class="tile tile-blue"><svg><use href="#i-users"/></svg></span><div style="flex:1;"><div class="c-t">Microsoft Teams</div><div class="c-s">Publica notificaciones de leads en tu canal de Teams.</div><button class="btn btn-primary btn-sm">Conectar</button></div></div>
+          <div class="card in-card card-hover"><span class="tile tile-blue"><svg><use href="#i-cal"/></svg></span><div style="flex:1;"><div class="c-t">Google Calendar</div><div class="c-s">Sincroniza citas confirmadas con tu Google Calendar.</div><button class="btn btn-primary btn-sm">Conectar</button></div></div>
+          <div class="card in-card card-hover"><span class="tile tile-green"><svg><use href="#i-bars"/></svg></span><div style="flex:1;"><div class="c-t">Google Sheets</div><div class="c-s">Importa contactos desde Google Sheets como leads en iLeads.</div><button class="btn btn-primary btn-sm">Conectar</button></div></div>
+          <div class="card in-card card-hover"><span class="tile tile-coral"><svg><use href="#i-bolt"/></svg></span><div style="flex:1;"><div class="c-t">Zapier</div><div class="c-s">Conecta iLeads con +6,000 apps. Crea un Zap con trigger de Webhook y pega la URL aquí.</div><button class="btn btn-soft btn-sm">+ Agregar webhook</button></div></div>
+          <div class="card in-card card-hover"><span class="tile tile-cream"><svg><use href="#i-refresh"/></svg></span><div style="flex:1;"><div class="c-t">Make (Integromat)</div><div class="c-s">Automatiza flujos complejos. Crea un Scenario con módulo Webhook y pega la URL aquí.</div><button class="btn btn-soft btn-sm">+ Agregar webhook</button></div></div>
+          <div class="card in-card" style="opacity:0.75;"><span class="tile tile-coral"><svg><use href="#i-target"/></svg></span><div style="flex:1;"><div class="c-t">HubSpot</div><div class="c-s">Exporta leads a tu CRM de HubSpot automáticamente.</div><span class="soon">Próximamente</span></div></div>
+          <div class="card in-card" style="opacity:0.75;"><span class="tile tile-blue"><svg><use href="#i-grid"/></svg></span><div style="flex:1;"><div class="c-t">Salesforce</div><div class="c-s">Envía prospectos calificados a Salesforce.</div><span class="soon">Próximamente</span></div></div>
+        </div>
+        <div class="in-webhooks">
+          <div><h3>Webhooks salientes</h3><p>Envía eventos firmados con HMAC-SHA256 a cualquier URL. Compatible con Zapier, Make y más.</p></div>
+          <button class="btn btn-primary btn-sm">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── EQUIPO ───── -->
+    <section class="screen" id="screen-equipo" data-screen-label="Equipo">
+      <div class="page">
+        <div class="page-head">
+          <h1>Equipo</h1>
+          <p>Gestiona los miembros de tu organización.</p>
+        </div>
+        <div class="card eq-gate">
+          <div class="hairline"></div>
+          <div class="body">
+            <span class="tile tile-blue"><svg><use href="#i-users"/></svg></span>
+            <h3>Esta sección es para administradores</h3>
+            <p>La gestión de equipo está disponible para los administradores de la organización. Si crees que deberías tener acceso, pídele a tu admin que te asigne el rol correspondiente.</p>
+          </div>
+          <div class="eq-owner">
+            <div><div class="t">¿Eres el dueño de la cuenta?</div><div class="s">Activa el plan de equipo y te damos acceso completo para gestionar miembros, roles y tarjetas NFC de todo tu equipo.</div></div>
+            <button class="btn btn-primary">Hablar con ventas →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── PLANTILLAS ───── -->
+    <section class="screen" id="screen-plantillas" data-screen-label="Plantillas">
+      <div class="page">
+        <div class="page-head">
+          <h1>Elige una plantilla</h1>
+          <p>O empieza desde cero para personalización total.</p>
+        </div>
+        <div class="tp-search"><input class="input" type="text" placeholder="Buscar por nombre o estilo..." /></div>
+        <div class="tp-cats">
+          <button class="chip on">Todas</button>
+          <button class="chip">Ejecutivo <span class="n">2</span></button>
+          <button class="chip">Creativo <span class="n">10</span></button>
+          <button class="chip">Tecnología <span class="n">3</span></button>
+          <button class="chip">Inmobiliaria <span class="n">1</span></button>
+          <button class="chip">Minimal <span class="n">2</span></button>
+          <button class="chip">Ventas <span class="n">2</span></button>
+        </div>
+        <div class="card tp-zero">
+          <span class="z-plus">+</span>
+          <span><span class="z-t">Empezar desde cero</span><br/><span class="z-s">Canvas en blanco — personalización total</span></span>
+        </div>
+        <div class="tp-grid">
+          <div class="card tp-card card-hover">
+            <div class="tp-prev" style="background:#1E2A23;color:#E8DCC0;">
+              <span class="pro">PRO</span>
+              <span class="tp-ava" style="background:#C9A23A;"></span>
+              <span class="tp-nm">Vivian Castel</span><span class="tp-rl">Directora de Eventos de Lujo · Maison Doré</span>
+              <span class="tp-line"></span><span class="tp-line s"></span>
+              <span class="tp-btn" style="background:#C9A23A;color:#1E2A23;">Reserva una cita</span>
+              <span class="tp-btn out" style="color:#C9A23A;">Ver más</span>
+            </div>
+            <div class="tp-meta"><span class="m-t">Art Decó Glamour</span><span class="m-c">Ejecutivo</span><div class="m-actions"><button class="btn btn-ghost btn-sm">Preview</button><button class="btn btn-primary btn-sm">Usar</button></div></div>
+          </div>
+          <div class="card tp-card card-hover">
+            <div class="tp-prev" style="background:#F2F1E8;color:#2E4A35;">
+              <span class="tp-ava" style="background:#3F6B4A;"></span>
+              <span class="tp-nm">Mariana Olivares</span><span class="tp-rl">Nutrióloga &amp; Coach de Bienestar · Raíz Estudio</span>
+              <span class="tp-line"></span><span class="tp-line s"></span>
+              <span class="tp-btn" style="background:#3F6B4A;color:#fff;">Agenda tu consulta</span>
+              <span class="tp-btn out" style="color:#3F6B4A;">Ver más</span>
+            </div>
+            <div class="tp-meta"><span class="m-t">Botánico Wellness</span><span class="m-c">Creativo</span><div class="m-actions"><button class="btn btn-ghost btn-sm">Preview</button><button class="btn btn-primary btn-sm">Usar</button></div></div>
+          </div>
+          <div class="card tp-card card-hover">
+            <div class="tp-prev" style="background:#FFFFFF;color:#1A1A1A;">
+              <span class="tp-ava" style="background:#F44E0C;"></span>
+              <span class="tp-nm">JONAS KIRSCH</span><span class="tp-rl">DISEÑADOR / DEV · ESTUDIO SIN NOMBRE</span>
+              <span class="tp-line"></span><span class="tp-line s"></span>
+              <span class="tp-btn" style="background:#F44E0C;color:#fff;">[ CONTACTO ]</span>
+              <span class="tp-btn out" style="color:#F44E0C;">Ver más</span>
+            </div>
+            <div class="tp-meta"><span class="m-t">Brutalismo Web</span><span class="m-c">Creativo</span><div class="m-actions"><button class="btn btn-ghost btn-sm">Preview</button><button class="btn btn-primary btn-sm">Usar</button></div></div>
+          </div>
+          <div class="card tp-card card-hover">
+            <div class="tp-prev" style="background:#F7F9FE;color:#13284C;">
+              <span class="tp-ava" style="background:#1F51E5;"></span>
+              <span class="tp-nm">Daniel Vargas</span><span class="tp-rl">Co-fundador &amp; CEO · Nimbus</span>
+              <span class="tp-line"></span><span class="tp-line s"></span>
+              <span class="tp-btn" style="background:#1F51E5;color:#fff;">Conectar</span>
+              <span class="tp-btn out" style="color:#1F51E5;">Ver más</span>
+            </div>
+            <div class="tp-meta"><span class="m-t">CEO Startup</span><span class="m-c">Ejecutivo</span><div class="m-actions"><button class="btn btn-ghost btn-sm">Preview</button><button class="btn btn-primary btn-sm">Usar</button></div></div>
+          </div>
+          <div class="card tp-card card-hover">
+            <div class="tp-prev" style="background:#16071F;color:#F3D9FF;">
+              <span class="tp-ava" style="background:#FF2D8A;"></span>
+              <span class="tp-nm">RAVEN_07</span><span class="tp-rl">Productora &amp; VJ · NEON DISTRICT</span>
+              <span class="tp-line"></span><span class="tp-line s"></span>
+              <span class="tp-btn" style="background:#FF2D8A;color:#fff;">// CONECTAR</span>
+              <span class="tp-btn out" style="color:#FF2D8A;">Ver más</span>
+            </div>
+            <div class="tp-meta"><span class="m-t">Cyberpunk Neón</span><span class="m-c">Tecnología</span><div class="m-actions"><button class="btn btn-ghost btn-sm">Preview</button><button class="btn btn-primary btn-sm">Usar</button></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── CONFIGURACIÓN ───── -->
+    <section class="screen" id="screen-configuracion" data-screen-label="Configuración">
+      <div class="page">
+        <div class="page-head">
+          <h1>Configuración</h1>
+          <p>Cuenta, organización y facturación.</p>
+        </div>
+        <div class="card cf-card">
+          <h3>Cuenta</h3>
+          <div class="cf-id">
+            <span class="avatar">JT</span>
+            <span style="flex:1;"><span class="nm">Jorge Torres M</span><br/><span class="em">jorgetorres007@gmail.com</span></span>
+            <span class="badge badge-blue">user</span>
+          </div>
+          <div class="cf-field">
+            <label>Zona horaria</label>
+            <select class="select" style="max-width:320px;"><option>Ciudad de México (CST/CDT)</option><option>Bogotá (COT)</option><option>Santiago (CLT)</option></select>
+          </div>
+        </div>
+        <div class="cf-note">No perteneces a ninguna organización. Contacta a un administrador para unirte.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="image-slot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

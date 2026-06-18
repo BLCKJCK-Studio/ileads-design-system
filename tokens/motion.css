@@ -1,0 +1,82 @@
+/* ===== iLeads · Motion tokens ===== */
+/*
+  Filosofía: sutil, nivel iOS. Nunca loops decorativos infinitos.
+  Respeta prefers-reduced-motion — el kill-switch zeroa duration globalmente.
+*/
+
+:root {
+  /* Easing */
+  --ease:        cubic-bezier(0.22, 0.61, 0.36, 1);   /* out — la mayoría de transiciones  */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* spring — toggles, botones activos */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);       /* revelaciones, entradas de pantalla */
+
+  /* Duration */
+  --il-duration-fast:  150ms;  /* micro-interacciones: hover, focus, check  */
+  --il-duration-base:  220ms;  /* la mayoría de transiciones UI             */
+  --il-duration-slow:  350ms;  /* paneles, modales, overlays                */
+  --dur-reveal:        700ms;  /* entradas de sección al hacer scroll       */
+}
+
+/* ─── Keyframes ────────────────────────────────────────────────── */
+@keyframes il-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes il-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes il-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+/* ─── Clases helper ────────────────────────────────────────────── */
+/* Transición suave para colores, bordes y opacidad — no layout */
+.il-transition {
+  transition:
+    background-color var(--il-duration-base) var(--ease),
+    border-color     var(--il-duration-base) var(--ease),
+    color            var(--il-duration-base) var(--ease),
+    opacity          var(--il-duration-fast) var(--ease);
+}
+
+/* ─── Motion tiers (controlado por data-motion en ProfileRenderer) ─ */
+/* Default = "none" — no se aplican clases. */
+
+/* Hover lift para tarjetas */
+[data-motion="subtle"] .il-motion-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+[data-motion="subtle"] .il-motion-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+[data-motion="full"] .il-motion-card {
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+}
+[data-motion="full"] .il-motion-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+}
+
+/* Entrada al renderizar — stagger via animationDelay en el componente */
+[data-motion="subtle"] .il-entrance {
+  animation: il-fade-up 0.35s ease both;
+}
+[data-motion="full"] .il-entrance {
+  animation: il-fade-up 0.45s var(--ease-out) both;
+}
+
+/* ─── Kill-switch global de movimiento ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto   !important;
+  }
+}

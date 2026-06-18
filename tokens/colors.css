@@ -1,0 +1,147 @@
+/* ===== iLeads · Color tokens ===== */
+/*
+  Naming:  producción usa prefijo --il-* para evitar colisiones con Tailwind/Shadcn.
+           Los aliases sin prefijo al final del archivo conectan DS tools con producción.
+  Dark:    modo oscuro es el DEFAULT de la app (navy-carbón con subtono cobalto).
+  Light:   disponible vía [data-theme="light"] o @media prefers-color-scheme.
+  Profile: .il-profile-root re-mapea tokens de chrome al tema del perfil del usuario.
+*/
+
+/* ─── Paleta de marca fija (no cambia con el modo) ─────────────────── */
+:root {
+
+  /* Brand core */
+  --il-cobalt:       #1F51E5;        /* hero — bloques a sangre, marca    */
+  --il-cobalt-h:     #4070F4;        /* hover / active                    */
+  --il-cobalt-dim:   rgba(31,81,229,0.14);
+  --il-cobalt-glow:  rgba(31,81,229,0.30);
+  --il-cobalt-tint:  #EEF2FE;        /* fondos suaves, chips              */
+
+  --il-coral:        #F4574E;        /* único CTA — funciona en ambos modos */
+  --il-coral-h:      #E04039;
+  --il-coral-dim:    rgba(244,87,78,0.14);
+
+  --il-sand:         #F3E7D3;        /* formas geométricas decorativas    */
+  --il-gold:         #F7C948;        /* micro-acento, con moderación      */
+  --il-gold-dim:     rgba(247,201,72,0.18);
+  --il-ink:          #15151E;        /* base oscura / texto sobre claro   */
+
+  /* Semánticos de marca */
+  --il-brand:        var(--il-cobalt);
+  --il-brand-h:      var(--il-cobalt-h);
+  --il-brand-dim:    var(--il-cobalt-dim);
+  --il-cta:          var(--il-coral);
+  --il-cta-h:        var(--il-coral-h);
+  --il-cta-dim:      var(--il-coral-dim);
+  --il-focus:        var(--il-cobalt);
+
+  /* Backward-compat: componentes que referencien --il-indigo */
+  --il-indigo:       var(--il-cobalt);
+  --il-indigo-h:     var(--il-cobalt-h);
+  --il-indigo-dim:   var(--il-cobalt-dim);
+  --il-indigo-glow:  var(--il-cobalt-glow);
+
+  /* Tier / planes */
+  --il-plan-lite:        #1F51E5;   /* Lite        · cobalto             */
+  --il-plan-pro:         #7A4FE0;   /* Pro         · violeta             */
+  --il-plan-team:        #1F8A5B;   /* Team        · verde               */
+  --il-plan-enterprise:  #E07A3E;   /* Enterprise  · naranja             */
+
+  /* Estado semántico */
+  --il-green:     #10B981;
+  --il-green-dim: rgba(16,185,129,0.13);
+  --il-red:       #EF4444;
+  --il-red-dim:   rgba(239,68,68,0.13);
+  --il-amber:     #F59E0B;
+  --il-amber-dim: rgba(245,158,11,0.13);
+  --il-violet:    #6366F1;          /* solo stats badges                 */
+}
+
+/* ─── Dark mode — DEFAULT de la app ─ navy-carbón subtono cobalto ──── */
+:root {
+  --il-bg:           #0F1426;
+  --il-surface-1:    #141C35;
+  --il-surface-2:    #1A2340;
+  --il-surface-3:    #1D2540;
+  --il-elevated:     #223060;
+  --il-border:       #253058;
+  --il-border-soft:  #1D2540;
+  --il-overlay:      rgba(0,0,0,0.65);
+
+  --il-white:        #F0F2FF;       /* texto principal                   */
+  --il-text-2:       rgba(240,242,255,0.72);
+  --il-text-3:       rgba(240,242,255,0.52);
+  --il-muted:        #4C5C8A;
+  --il-nav-inactive: rgba(240,242,255,0.55);
+  --il-nav-label:    rgba(240,242,255,0.28);
+
+  --il-card-shadow:  0 8px 40px rgba(0,0,0,0.45);
+}
+
+/* ─── Light mode ────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --il-bg:           #F4F5FC;
+  --il-surface-1:    #FFFFFF;
+  --il-surface-2:    #EEF0FA;
+  --il-surface-3:    #E4E6F5;
+  --il-elevated:     #FFFFFF;
+  --il-border:       #D5D9EE;
+  --il-border-soft:  #E4E6F5;
+  --il-overlay:      rgba(15,20,38,0.40);
+
+  --il-cobalt:       #1A4AD4;       /* saturado para contraste AA        */
+  --il-cobalt-h:     #1F51E5;
+  --il-cobalt-dim:   rgba(26,74,212,0.10);
+  --il-cobalt-glow:  rgba(26,74,212,0.20);
+  --il-coral:        #E03D34;
+  --il-coral-h:      #C73028;
+  --il-coral-dim:    rgba(224,61,52,0.10);
+  --il-indigo:       var(--il-cobalt);
+  --il-indigo-h:     var(--il-cobalt-h);
+  --il-indigo-dim:   var(--il-cobalt-dim);
+  --il-indigo-glow:  var(--il-cobalt-glow);
+
+  --il-white:        #15151E;
+  --il-text-2:       rgba(21,21,30,0.72);
+  --il-text-3:       rgba(21,21,30,0.60);
+  --il-muted:        #7A80A8;
+  --il-nav-inactive: rgba(21,21,30,0.58);
+  --il-nav-label:    rgba(21,21,30,0.32);
+
+  --il-green:        #059669;
+  --il-green-dim:    rgba(5,150,105,0.10);
+  --il-red:          #DC2626;
+  --il-red-dim:      rgba(220,38,38,0.10);
+  --il-amber:        #D97706;
+  --il-amber-dim:    rgba(217,119,6,0.10);
+
+  --il-card-shadow:  0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* ─── Profile zone (Zona B) ─────────────────────────────────────────── */
+/* El modo dark/light del chrome NO se filtra al perfil público
+   ni al canvas del editor. Los tokens del perfil son independientes. */
+.il-profile-root {
+  --il-bg:        var(--profile-bg,      #ffffff);
+  --il-surface-1: var(--profile-surface, #f8f8f8);
+  --il-surface-2: var(--profile-surface, #f0f0f0);
+  --il-white:     var(--profile-text,    #0a0a10);
+  --il-text-2:    var(--profile-text-2,  rgba(10,10,16,0.6));
+  --il-border:    var(--profile-border,  rgba(0,0,0,0.10));
+  --il-cobalt:    var(--profile-accent,  #1F51E5);
+  --il-brand:     var(--profile-accent,  #1F51E5);
+  color-scheme:   light;
+}
+
+/* ─── Aliases sin prefijo — para DS tools (Figma tokens, Claude Design) ── */
+/* Conectan el naming documental del DS con los tokens de producción.        */
+:root {
+  --cobalt:   var(--il-cobalt);
+  --coral:    var(--il-coral);
+  --ink:      var(--il-ink);
+  --cream:    var(--il-sand);
+  --gold:     var(--il-gold);
+  --surface:  var(--il-surface-1);
+  --page:     var(--il-bg);
+  --text:     var(--il-white);
+}
